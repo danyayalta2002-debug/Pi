@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17221d">
+<title>Ялтинский дворик — ресторан в Ялте</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#17221d;
+  --panel:#202d26;
+  --cream:#f4eee3;
+  --muted:#c1b9aa;
+  --gold:#c9a66b;
+  --line:rgba(201,166,107,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Manrope,Arial,sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1160px,90%);margin:auto}
+h1,h2,h3,.brand{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+.gold{color:var(--gold)}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+.btn{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:12px 22px;border:1px solid var(--gold);color:var(--cream);font-size:11px;letter-spacing:1.3px;text-transform:uppercase;transition:.2s}
+.btn:hover,.btn.primary{background:var(--gold);color:#17221d}
+header{position:absolute;z-index:5;inset:0 0 auto;border-bottom:1px solid #ffffff25}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:25px;line-height:1}
+.brand small{display:block;font:9px Manrope,sans-serif;letter-spacing:3px;color:var(--gold);margin-top:7px}
+.links{display:flex;gap:26px;font-size:12px}
+.links a:hover{color:var(--gold)}
+.menu-toggle{display:none;background:none;color:var(--cream);border:1px solid var(--line);padding:8px 12px;font-size:20px}
+.hero{min-height:720px;height:92vh;max-height:940px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(13,22,17,.88),rgba(13,22,17,.35)),linear-gradient(0deg,rgba(13,22,17,.5),transparent 60%),url("https://yaltatavrida.ru/thumb/2/Q3ofPFhL0H_owDKEKd_bfQ/r/d/yaltinskij_dvorik_restoran.jpg") center/cover}
+.hero-content{padding-top:75px;max-width:720px}
+.hero h1{font-size:clamp(58px,9vw,100px);line-height:.92;margin:22px 0}
+.hero p{max-width:530px;color:#e0d8ca;font-size:17px;margin:28px 0}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{margin-top:54px;font-size:10px;letter-spacing:3px;color:#ded5c6}
+section{padding:100px 0}
+h2{font-size:clamp(42px,6vw,66px);line-height:1.02;margin:14px 0 24px}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.photo-frame{height:470px;position:relative;background:#29362d;overflow:hidden}
+.photo-frame img{width:100%;height:100%;object-fit:cover}
+.intro p{color:var(--muted)}
+.text-link{display:inline-block;color:var(--gold);border-bottom:1px solid var(--gold);padding-bottom:4px;margin-top:18px;font-size:12px}
+.menu-section,.contacts{background:var(--panel)}
+.section-head{text-align:center;max-width:650px;margin:0 auto 42px}
+.section-head p{color:var(--muted)}
+.tabs{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:30px}
+.tab{background:transparent;border:1px solid var(--line);color:var(--muted);padding:10px 17px;font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.tab.active,.tab:hover{background:var(--gold);color:#17221d;border-color:var(--gold)}
+.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:0 50px}
+.menu-item{display:flex;justify-content:space-between;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.menu-item h3{font-size:22px;margin:0}
+.menu-item p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.price{color:var(--gold);white-space:nowrap;font-size:14px}
+.note{text-align:center;color:#988e7e;font-size:11px;margin-top:25px}
+.gallery{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:220px 220px;gap:13px}
+.gallery button{border:0;padding:0;overflow:hidden;background:#29362d;cursor:pointer;min-width:0}
+.gallery button:first-child{grid-row:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.gallery button:hover img{transform:scale(1.05)}
+.gallery img.broken{display:none}
+.gallery .fallback{display:none;height:100%;align-items:center;justify-content:center;color:var(--gold);padding:15px}
+.gallery img.broken + .fallback{display:flex}
+.gallery-note{color:var(--muted);font-size:11px;margin-top:15px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.details{display:grid;gap:22px;margin:30px 0}
+.label{color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.value{font-family:"Cormorant Garamond",serif;font-size:24px;margin-top:4px}
+.mapbox{min-height:340px;background:linear-gradient(135deg,#354238,#1a241e);display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;border:1px solid var(--line)}
+.mapbox .pin{font-size:42px;color:var(--gold)}
+.mapbox p{color:var(--muted);max-width:300px}
+footer{padding:35px 0;border-top:1px solid var(--line)}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px}
+footer p{color:var(--muted);font-size:11px}
+.modal{display:none;position:fixed;inset:0;background:#000e;z-index:20;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal img{max-width:100%;max-height:85vh;object-fit:contain}
+.close{position:absolute;right:20px;top:10px;color:white;background:none;border:0;font-size:40px;cursor:pointer}
+@media(max-width:760px){
+ .nav{height:70px}
+ .menu-toggle{display:block}
+ .links{display:none;position:absolute;top:70px;left:0;width:100%;padding:25px;background:#17221d;flex-direction:column}
+ .links.open{display:flex}
+ .nav>.btn{display:none}
+ .hero{min-height:680px;background-position:58% center}
+ .hero h1{font-size:58px}
+ section{padding:72px 0}
+ .intro,.contact-grid{grid-template-columns:1fr;gap:35px}
+ .photo-frame{height:330px}
+ .menu-list{grid-template-columns:1fr}
+ .gallery{grid-template-columns:1fr 1fr;grid-template-rows:200px 150px 150px}
+ .gallery button:first-child{grid-row:span 2}
+ .footer-row{flex-direction:column;text-align:center}
+}
+@media(max-width:390px){.hero h1{font-size:48px}.actions .btn{width:100%}}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#home">Ялтинский дворик<small>РЕСТОРАН · ЯЛТА</small></a>
+  <nav class="links" id="links">
+   <a href="#about">О ресторане</a>
+   <a href="#menu">Меню</a>
+   <a href="#gallery">Галерея</a>
+   <a href="#contacts">Контакты</a>
+  </nav>
+  <a class="btn" href="tel:+79787396212">Позвонить</a>
+  <button class="menu-toggle" id="toggle" aria-label="Открыть меню">☰</button>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="wrap">
+  <div class="hero-content">
+   <div class="eyebrow">Ресторан на набережной Ялты</div>
+   <h1>Ялтинский<br><span class="gold">дворик</span></h1>
+   <p>Место, где можно остановиться, отдохнуть и насладиться атмосферой старой Ялты.</p>
+   <div class="actions">
+    <a class="btn primary" href="tel:+79787396212">Забронировать столик</a>
+    <a class="btn" href="#about">О ресторане</a>
+   </div>
+   <div class="hero-note">НАБЕРЕЖНАЯ ИМЕНИ В.И. ЛЕНИНА · ЯЛТА</div>
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="wrap intro">
+  <div class="photo-frame">
+   <img src="https://ovvy.ru/upload/iblock/029/0294ffe61540a8bff6b67c82ab63538f.jpg" alt="Вход в ресторан Ялтинский дворик" onerror="this.style.display='none'">
+  </div>
+  <div>
+   <div class="eyebrow">Добро пожаловать</div>
+   <h2>Вкус и атмосфера <span class="gold">Ялты</span></h2>
+   <p>«Ялтинский дворик» — ресторан в самом центре курортной жизни города, рядом с набережной.</p>
+   <p>Здесь можно провести время с близкими, устроить семейный обед или сделать приятную паузу во время прогулки по Ялте.</p>
+   <a class="text-link" target="_blank" rel="noopener" href="https://yandex.ru/maps/org/yaltinskiy_dvorik/76474042159?si=3x060yz62vk0tv9tqz9x5ry65">Найти ресторан на карте ↗</a>
+  </div>
+ </div>
+</section>
+
+<section class="menu-section" id="menu">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="eyebrow">Кухня ресторана</div>
+   <h2>Наше <span class="gold">меню</span></h2>
+   <p>Выберите категорию. Точные позиции и цены необходимо уточнить у ресторана.</p>
+  </div>
+  <div class="tabs" id="tabs">
+   <button class="tab active" data-cat="all">Всё</button>
+   <button class="tab" data-cat="salads">Салаты</button>
+   <button class="tab" data-cat="hot">Горячее</button>
+   <button class="tab" data-cat="grill">Мангал</button>
+   <button class="tab" data-cat="sea">Морепродукты</button>
+  </div>
+  <div class="menu-list" id="menuList">
+   <article class="menu-item" data-cat="salads"><div><h3>Греческий салат</h3><p>Овощи, зелень и сыр</p></div><span class="price">Уточнить</span></article>
+   <article class="menu-item" data-cat="salads"><div><h3>Овощной салат</h3><p>Свежие сезонные овощи</p></div><span class="price">Уточнить</span></article>
+   <article class="menu-item" data-cat="hot"><div><h3>Борщ</h3><p>Традиционный суп</p></div><span class="price">Уточнить</span></article>
+   <article class="menu-item" data-cat="hot"><div><h3>Паста</h3><p>Варианты пасты уточняйте в ресторане</p></div><span class="price">Уточнить</span></article>
+   <article class="menu-item" data-cat="grill"><div><h3>Шашлык</h3><p>Блюда на мангале</p></div><span class="price">Уточнить</span></article>
+   <article class="menu-item" data-cat="grill"><div><h3>Люля-кебаб</h3><p>Мясное блюдо на мангале</p></div><span class="price">Уточнить</span></article>
+   <article class="menu-item" data-cat="sea"><div><h3>Рапаны</h3><p>Морепродукты</p></div><span class="price">Уточнить</span></article>
+   <article class="menu-item" data-cat="sea"><div><h3>Камбала</h3><p>Рыбное блюдо</p></div><span class="price">Уточнить</span></article>
+  </div>
+  <p class="note">Список составлен по опубликованным описаниям ресторана. Это не подтверждённое актуальное меню; цены не выдумывались.</p>
+ </div>
+</section>
+
+<section id="gallery">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="eyebrow">Атмосфера ресторана</div>
+   <h2>Галерея <span class="gold">«Дворика»</span></h2>
+   <p>Фотографии заведения. Нажмите на снимок, чтобы открыть его крупнее.</p>
+  </div>
+  <div class="gallery">
+   <button><img src="https://yaltatavrida.ru/thumb/2/Q3ofPFhL0H_owDKEKd_bfQ/r/d/yaltinskij_dvorik_restoran.jpg" alt="Веранда ресторана" onerror="this.classList.add('broken')"><span class="fallback">Веранда ресторана</span></button>
+   <button><img src="https://ovvy.ru/upload/iblock/029/0294ffe61540a8bff6b67c82ab63538f.jpg" alt="Вход в ресторан" onerror="this.classList.add('broken')"><span class="fallback">Вход в ресторан</span></button>
+   <button><img src="https://img02.restaurantguru.ru/c45e-Cafe-Yaltinskiy-Dvorik-Kafe-exterior.jpg" alt="Внешний вид ресторана" onerror="this.classList.add('broken')"><span class="fallback">Ресторан в Ялте</span></button>
+   <button><img src="https://menu.restaurantguru.com/m0/Cafe-Yaltinskiy-Dvorik-menu.jpg" alt="Фотография меню" onerror="this.classList.add('broken')"><span class="fallback">Меню ресторана</span></button>
+   <button><img src="https://yaltatavrida.ru/thumb/2/Q3ofPFhL0H_owDKEKd_bfQ/r/d/yaltinskij_dvorik_restoran.jpg" alt="Веранда" onerror="this.classList.add('broken')"><span class="fallback">Атмосфера Ялты</span></button>
+  </div>
+  <p class="gallery-note">Внешние фотографии могут быть недоступны, если сайты-источники ограничивают загрузку.</p>
+ </div>
+</section>
+
+<section class="contacts" id="contacts">
+ <div class="wrap contact-grid">
+  <div>
+   <div class="eyebrow">Ждём вас в гости</div>
+   <h2>Найдите свой <span class="gold">дворик</span></h2>
+   <div class="details">
+    <div><div class="label">Адрес</div><div class="value">Ялта, наб. имени В.И. Ленина, 17</div></div>
+    <div><div class="label">Телефон</div><div class="value"><a href="tel:+79787396212">+7 978 739-62-12</a></div></div>
+    <div><div class="label">Бронирование</div><div class="value">По телефону</div></div>
+   </div>
+   <div class="actions">
+    <a class="btn primary" href="tel:+79787396212">Забронировать столик</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://yandex.ru/maps/org/yaltinskiy_dvorik/76474042159?si=3x060yz62vk0tv9tqz9x5ry65">Маршрут</a>
+   </div>
+  </div>
+  <div class="mapbox">
+   <div><div class="pin">⌖</div><h3>Ялтинский дворик</h3><p>Откройте карточку ресторана в Яндекс Картах, чтобы посмотреть расположение и построить маршрут.</p><a class="btn primary" target="_blank" rel="noopener" href="https://yandex.ru/maps/org/yaltinskiy_dvorik/76474042159?si=3x060yz62vk0tv9tqz9x5ry65">Открыть Яндекс Карты</a></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap footer-row">
+  <div class="brand">Ялтинский дворик<small>РЕСТОРАН · ЯЛТА</small></div>
+  <p>© 2026 Ялтинский дворик</p>
+  <a class="gold" href="#home">Наверх ↑</a>
+ </div>
+</footer>
+
+<div class="modal" id="modal">
+ <button class="close" id="close" aria-label="Закрыть">×</button>
+ <img id="modalImg" alt="Фотография ресторана">
+</div>
+
+<script>
+const toggle=document.getElementById('toggle');
+const links=document.getElementById('links');
+toggle.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
+document.querySelectorAll('.tab').forEach(tab=>{
+ tab.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  tab.classList.add('active');
+  const cat=tab.dataset.cat;
+  document.querySelectorAll('.menu-item').forEach(item=>{
+   item.style.display=cat==='all'||item.dataset.cat===cat?'flex':'none';
+  });
+ });
+});
+
+const modal=document.getElementById('modal');
+const modalImg=document.getElementById('modalImg');
+document.querySelectorAll('.gallery button').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const img=button.querySelector('img');
+  if(img.classList.contains('broken'))return;
+  modalImg.src=img.src;
+  modal.classList.add('open');
+ });
+});
+function closeModal(){modal.classList.remove('open');modalImg.src=''}
+document.getElementById('close').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body>
+</html>
